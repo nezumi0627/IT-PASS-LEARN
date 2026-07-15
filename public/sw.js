@@ -1,4 +1,4 @@
-const CACHE_NAME = "it-pass-learn-v1";
+const CACHE_NAME = "it-pass-learn-v2";
 const ASSET_URLS = [
   "/IT-PASS-LEARN/",
   "/IT-PASS-LEARN/index.html",
