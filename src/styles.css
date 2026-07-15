@@ -407,6 +407,42 @@ a:focus-visible {
   padding-left: 18px;
 }
 
+.target-list {
+  display: grid;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.target-list article,
+.mini-target {
+  padding: 14px;
+  border: 1px solid rgba(56, 189, 248, 0.22);
+  border-radius: 18px;
+  background: rgba(56, 189, 248, 0.075);
+}
+
+.target-list strong,
+.mini-target strong {
+  display: block;
+  color: #bae6fd;
+  font-size: 0.88rem;
+}
+
+.target-list span,
+.mini-target span {
+  display: block;
+  margin-top: 5px;
+  color: var(--text);
+  font-weight: 900;
+}
+
+.target-list p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
 .panel-title-row {
   justify-content: space-between;
   margin-bottom: 20px;
@@ -573,7 +609,19 @@ a:focus-visible {
   align-items: start;
 }
 
-.quiz-panel h2 {
+.quiz-headline {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.quiz-headline h2 {
+  margin-bottom: 0;
+}
+
+.question-title {
   margin: 18px 0 22px;
   font-size: clamp(1.5rem, 3vw, 2.45rem);
   line-height: 1.35;
@@ -627,6 +675,17 @@ a:focus-visible {
 
 .explanation .primary-button {
   margin-top: 14px;
+}
+
+.mini-target {
+  margin: 16px 0;
+}
+
+.mini-target span {
+  color: var(--muted);
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.6;
 }
 
 .source-list {

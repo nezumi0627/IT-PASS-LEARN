@@ -6,6 +6,7 @@ import {
   flashCards,
   focusTopics,
   practiceQuestions,
+  scoreTargets,
   sourceLinks,
   weeklyPlan,
 } from "./studyData";
@@ -122,6 +123,13 @@ function App() {
     setSelectedAnswer(null);
   };
 
+  const resetQuiz = () => {
+    setQuestionIndex(0);
+    setSelectedAnswer(null);
+    setCorrectCount(0);
+    setAnsweredCount(0);
+  };
+
   const copyPlan = async () => {
     const text = weeklyPlan
       .map((day) => `${day.day} ${day.title}\n- ${day.tasks.join("\n- ")}`)
@@ -218,6 +226,15 @@ function App() {
                   <li key={fact}>{fact}</li>
                 ))}
               </ul>
+              <div className="target-list">
+                {scoreTargets.map((target) => (
+                  <article key={target.label}>
+                    <strong>{target.label}</strong>
+                    <span>{target.count}</span>
+                    <p>{target.note}</p>
+                  </article>
+                ))}
+              </div>
             </div>
 
             <div className="panel plan-panel">
@@ -321,13 +338,22 @@ function App() {
         {activeTab === "quiz" && currentQuestion && (
           <section className="quiz-layout">
             <article className="panel quiz-panel">
+              <div className="quiz-headline">
+                <div>
+                  <p className="section-kicker">100問演習</p>
+                  <h2>本番と同じ問題数で回す</h2>
+                </div>
+                <button className="tiny-button" onClick={resetQuiz}>
+                  スコアリセット
+                </button>
+              </div>
               <div className="card-meta">
                 <span>{areaLabels[currentQuestion.area]}</span>
                 <span>
                   {questionIndex + 1}/{visibleQuestions.length}
                 </span>
               </div>
-              <h2>{currentQuestion.prompt}</h2>
+              <h2 className="question-title">{currentQuestion.prompt}</h2>
               <div className="option-list">
                 {currentQuestion.options.map((option, index) => {
                   const isSelected = selectedAnswer === index;
@@ -367,6 +393,10 @@ function App() {
               <p>
                 {correctCount} / {answeredCount} 正解
               </p>
+              <div className="mini-target">
+                <strong>{areaFilter === "all" ? "目標: 64問以上 / 100問" : `この分野: ${visibleQuestions.length}問`}</strong>
+                <span>本番は100問中92問が評価対象。IRT方式なので、正解数はあくまで目安です。</span>
+              </div>
               <p className="muted">
                 間違いは才能不足ではなく、まだカード化されていないだけ。解説を1行で言えるまで戻れば取れます。
               </p>
