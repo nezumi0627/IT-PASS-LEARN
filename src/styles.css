@@ -349,15 +349,16 @@ a:focus-visible {
   border-radius: var(--radius-lg);
 }
 
-.today-panel {
+/* grid-area は home-grid 専用。quiz/sources に漏らすと named lines が暗黙生成され主パネルが潰れて縦長になる */
+.home-grid .today-panel {
   grid-area: today;
 }
 
-.compact-panel {
+.home-grid .compact-panel {
   grid-area: facts;
 }
 
-.plan-panel {
+.home-grid .plan-panel {
   grid-area: plan;
 }
 
@@ -605,7 +606,8 @@ a:focus-visible {
   margin-top: auto;
 }
 
-.quiz-layout {
+.quiz-layout,
+.sources-grid {
   align-items: start;
 }
 
